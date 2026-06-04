@@ -3,13 +3,11 @@ import { movies } from "../data";
 import { useState } from "react";
 import {useNavigate} from 'react-router-dom';
 function Bai4() {
-  const [selectedMovie, setSelectedMovie] = useState({});
-  const [show,setShow]=useState(null);
+  const [selectedMovie, setSelectedMovie] = useState(null);
 
   const navigate = useNavigate();
 
   const handleSelected=(movie)=>{
-       setShow(true);
        setSelectedMovie(movie);
   }
   const handleViewShowtime = (movieId) => {
@@ -58,7 +56,7 @@ function Bai4() {
         ))}
       </Row>
       <Row>
-        {show && (
+        {selectedMovie && (
           <div>
             <h3>Showtimes: <br/>
             <p><b>Title:</b>{selectedMovie.title}</p>
